@@ -5,17 +5,18 @@ import { Colors } from '@/constants/theme';
 
 export default function AppTabs() {
   const scheme = useColorScheme();
-  const colors = Colors[scheme === 'unspecified' ? 'light' : scheme];
+  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
 
   return (
     <NativeTabs
       backgroundColor={colors.background}
       indicatorColor={colors.backgroundElement}
-      labelStyle={{ 
-        color: '#8E8E93', // Yeh unselected tabs ka default grey color set karega
-        selected: { color: colors.text } // Yeh active tab ka color set karega
-      }}>
-      
+      labelStyle={{
+        color: '#8E8E93',
+        selected: { color: colors.text },
+      }}
+    >
+      {/* Home Tab */}
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Home</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
@@ -24,38 +25,32 @@ export default function AppTabs() {
         />
       </NativeTabs.Trigger>
 
+      {/* Explore -> Berry Full Menu */}
       <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>Explore</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Label>Menu</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
+          sf={{ default: 'fork.knife', selected: 'fork.knife' }}
+          md="restaurant_menu"
         />
       </NativeTabs.Trigger>
 
+      {/* CRUD -> Berry Orders */}
+      <NativeTabs.Trigger name="crud">
+        <NativeTabs.Trigger.Label>Orders</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'bag', selected: 'bag.fill' }}
+          md="shopping_bag"
+        />
+      </NativeTabs.Trigger>
+
+      {/* Profile -> Customer Account */}
       <NativeTabs.Trigger name="profile">
         <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
+          sf={{ default: 'person', selected: 'person.fill' }}
+          md="person"
         />
       </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="crud">
-        <NativeTabs.Trigger.Label>CRUD</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="api">
-        <NativeTabs.Trigger.Label>API Data</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon
-          src={require('@/assets/images/tabIcons/explore.png')}
-          renderingMode="template"
-        />
-      </NativeTabs.Trigger>
-      
     </NativeTabs>
   );
 }
